@@ -1,7 +1,6 @@
 /**
- * Activities をサイト全体の記事一覧・検索などに載せるか（専用 `/blog/` ルートはなし）。
- * タグ一覧・`/tags/{tag}/` はこの値に関係なく Activities を含む（例: #江津湖）。
- * トップの Activities ブロックも常に表示。
+ * `/search/` の検索インデックスに Activities を含めるか。
+ * `false` のとき Tips / Gears / News のみ対象。カテゴリ一覧・タグ・トップの Activities ブロックは常に表示。
  * 再開するときは true に変更。
  */
 export const SHOW_PRACTICE_DIARY = false;

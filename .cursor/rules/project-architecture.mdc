@@ -5,7 +5,7 @@ alwaysApply: true
 
 # プロジェクト構成の参照
 
-このリポジトリ（sub3-blog）で作業・質問・実装を行うときは、**最初に**次を読む:
+このリポジトリ（[ATOHSaaa/run](https://github.com/ATOHSaaa/run)）で作業・質問・実装を行うときは、**最初に**次を読む:
 
 1. **`docs/COMPONENT_ARCHITECTURE.md`** — コンポーネント・ページ・データ・Markdown パイプライン
 2. **`docs/design.md`** — カラー・タイポ・レイアウト・UI パターン・デザイン原則

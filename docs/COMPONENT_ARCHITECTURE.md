@@ -1,6 +1,6 @@
 # コンポーネント・アーキテクチャ
 
-このリポジトリ（`sub3-blog`）の構成メモ。**このプロジェクトで作業・質問するときは、まず本ファイルを参照する。**
+このリポジトリ（[ATOHSaaa/run](https://github.com/ATOHSaaa/run)）の構成メモ。**このプロジェクトで作業・質問するときは、まず本ファイルを参照する。**
 
 最終更新の目安: 2026-05（Astro 4・静的サイト・GitHub Pages 想定）
 
@@ -26,7 +26,7 @@
 ## ディレクトリ一覧
 
 ```
-run/
+./
 ├── astro.config.mjs              # Markdown プラグイン・site/base
 ├── practice-log-parse.mjs        # 練習ログ HTML 生成（記事・remark 共通）
 ├── activity-menus.mjs            # 活動種別 slug（TS から re-export）
@@ -403,7 +403,7 @@ import photo from '@/assets/images/activities/example.jpg';
 
 | 定数 | 現在値 | 効果 |
 |------|--------|------|
-| `SHOW_PRACTICE_DIARY` | `false` | `/blog/` 一覧・検索から Activities を隠す。タグ一覧・タグ別ページ・トップ Activities は表示 |
+| `SHOW_PRACTICE_DIARY` | `false` | `/search/` のインデックスから Activities を除外。カテゴリ一覧・タグ・トップ Activities は表示 |
 | `SHOW_ACTIVITIES_CALENDAR` | `true` | トップ・記事詳細のカレンダー |
 
 ---

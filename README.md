@@ -1,10 +1,16 @@
-# sub3-blog
+# run
 
-体重100kgからランニングを始め、減量と走りを続けながらフルマラソン・サブ3を目指す過程を記録する個人ブログのソースです。Astro で静的サイトを生成し、GitHub Pages に公開します。
+体重100kgからランニングを始め、減量と走りを続けながらフルマラソン・サブ3を目指す過程を記録する個人ブログのソースです（サイト名は「体重100kgからサブ3を目指すブログ」）。Astro で静的サイトを生成し、GitHub Actions 経由で GitHub Pages に公開します。
 
 ## 公開URL
 
-- 本番サイト: [https://run.atohs.me](https://run.atohs.me)（`.github/workflows/deploy.yml` の `PUBLIC_SITE_URL`）
+| URL | 状態 |
+|-----|------|
+| [https://run.atohs.me/](https://run.atohs.me/) | **稼働中**（HTTP 200・Astro 静的サイト。カスタムドメイン） |
+
+- GitHub Pages の公開 URL も `run.atohs.me` に設定されています（`https://api.github.com/repos/ATOHSaaa/run/pages` の `cname` / `html_url`）。
+- `https://atohsaaa.github.io/run/` にアクセスすると `run.atohs.me` へリダイレクトされます（別サイトとしての github.io URL はありません）。
+- Cloudflare Workers（`*.workers.dev`）でのホストはこのリポジトリにはありません。
 
 ## 主な機能
 
@@ -14,19 +20,19 @@
   - **Gears** — シューズやガジェットなどの使用感
   - **News** — サイトに関するお知らせ
 - **トップページ** — Tips / Gears / Activities / プロフィールのブロック構成（`src/pages/index.astro`）
-- **Activities 月カレンダー** — トップと Activities 記事末尾（`SHOW_ACTIVITIES_CALENDAR` が `true` のとき）
+- **Activities 月カレンダー** — トップと Activities 記事末尾（`SHOW_ACTIVITIES_CALENDAR = true`）
 - **カテゴリ・タグ・検索** — `/category/{activities|tips|gears|news}/`、`/tags/`、`/search/`
 - **活動種別一覧** — `/activities/menu/{menu}/`
 - **Tools** — マラソンペース表・目標タイムからの換算（`/tools/`）
 - **OGP 画像** — ビルド時に記事・トップ用 PNG を生成（`satori` + `sharp`）
-- **サイトマップ・robots.txt** — `@astrojs/sitemap`、`src/pages/robots.txt.ts`
+- **サイトマップ・robots.txt** — `@astrojs/sitemap`、`src/pages/robots.txt.ts`（本番: `https://run.atohs.me/sitemap-index.xml`）
 - **Amazon アソシエイト** — 記事の商品リンクをビルド時に正規化。Gears の商品画像は Amazon Creators API で取得可能（認証情報がある場合）
 
-機能フラグ（`src/config/features.ts`）により、現状 **Activities はトップ・タグ・カテゴリでは表示されますが、サイト横断の記事一覧・検索結果からは除外** されています（`SHOW_PRACTICE_DIARY = false`）。
+`SHOW_PRACTICE_DIARY = false`（`src/config/features.ts`）のため、**`/search/` の検索対象から Activities は除外**されます。カテゴリ一覧（例: `/category/activities/`）・タグ・トップの Activities ブロックでは引き続き表示されます。
 
 ## 使い方（閲覧者向け）
 
-公開サイト上で次のページから読めます（パスは trailing slash 付き）。
+公開サイト上で次のページから読めます（パスは trailing slash 付き。本番では `https://run.atohs.me` を先頭に付けてください）。
 
 | 内容 | パス |
 |------|------|
@@ -66,11 +72,13 @@ npm run preview
 
 `npm run build` は `astro check` のあと `astro build` を実行し、成果物は `dist/` に出力されます。
 
-ローカルで本番に近い URL を使う場合は、例えば次のように環境変数を渡します（CI と同じ値の例）。
+ローカルで本番と同じサイト URL を使う場合（CI と同じ値）:
 
 ```bash
 PUBLIC_SITE_URL=https://run.atohs.me PUBLIC_BASE_PATH=/ npm run build
 ```
+
+`PUBLIC_SITE_URL` を渡さない場合、`astro.config.mjs` の既定値は `https://run.atohs.me` です。
 
 ### 環境変数（任意）
 
@@ -104,7 +112,7 @@ OG 用ヘッダー画像のキャプチャ（`scripts/capture-og-header.mjs`）�
 | Markdown | remark / rehype プラグイン（練習ログ、見出し slug、外部リンク、Amazon リンクなど） |
 | 画像 | `astro:assets`、`sharp`、OG 生成に `satori` |
 | フォント | `@fontsource/inter`、`@fontsource/zen-kaku-gothic-new` ほか |
-| デプロイ | GitHub Actions → GitHub Pages（`main` への push） |
+| デプロイ | GitHub Actions → GitHub Pages（`main` への push、`build_type: workflow`） |
 
 詳細な構成は [`docs/COMPONENT_ARCHITECTURE.md`](docs/COMPONENT_ARCHITECTURE.md)、デザイン方針は [`docs/design.md`](docs/design.md) を参照してください。
 

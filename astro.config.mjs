@@ -16,7 +16,7 @@ import { buildTipsGearsRedirects } from './blog-slug.mjs';
 // - ローカル: base は '/' のまま
 // - CI: PUBLIC_SITE_URL と PUBLIC_BASE_PATH（例: /run/ または User サイトなら /）を渡す
 export default defineConfig({
-  site: process.env.PUBLIC_SITE_URL ?? 'https://example.github.io',
+  site: process.env.PUBLIC_SITE_URL ?? 'https://run.atohs.me',
   base: process.env.PUBLIC_BASE_PATH ?? '/',
   trailingSlash: 'always',
   redirects: {
